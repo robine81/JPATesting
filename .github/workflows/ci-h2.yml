@@ -25,5 +25,12 @@ jobs:
           java-version: '21'
           cache: 'maven'
       #       bygg och kör tester
-      - name: bild and test
+      - name: build and test
         run: mvn -B clean verify
+
+      # ladda upp jar-filen som artifact
+      - name: upload jar artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: application-jar
+          path: target/*.jar
